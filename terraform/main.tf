@@ -1,17 +1,17 @@
 # Setup azurerm as a state backend
 terraform {
   backend "azurerm" {
-    resource_group_name  = "<RESOURCE_GROUP_NAME>"
-    storage_account_name = "<STORAGE_ACCOUNT_NAME>" # Provide Storage Account name, where Terraform Remote state is stored
-    container_name       = "<CONTAINER_NAME>"
-    key                  = "<STORAGE_ACCOUNT_KEY>"
+    resource_group_name  = "spark-sql"
+    storage_account_name = "sparksqlstor" # Provide Storage Account name, where Terraform Remote state is stored
+    container_name       = "data"
+    key                  = "twW6X5B8KKlQk/6lXSSfHnwZaE3iyo1qqfYZiXLFkq72RsR5+zsIrEp8GW+a8q6TeDhRDJAs0SzP+AStNoLsXw=="
   }
 }
 
 # Configure the Microsoft Azure Provider
 provider "azurerm" {
   features {}
-  subscription_id = "<SUBSCRIPTION_ID>"
+  subscription_id = "23e0f14f-f6c1-4f2c-aa1d-469e63ac8c51"
 }
 
 resource "random_string" "suffix" {
